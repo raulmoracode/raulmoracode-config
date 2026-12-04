@@ -40,19 +40,23 @@ When you work inside this repo, OpenCode loads both.
 
 ## Terminal
 
-`cli.json` sets the `gruvbox` theme and disables the prompt footer that shows
-`98.8K (10%) · ctrl+p commands`:
+`cli.json` sets the `gruvbox` theme and disables two built-in blocks:
 
 ```json
-"plugins": ["-opencode.prompt.footer"]
+"plugins": ["-opencode.prompt.footer", "-opencode.sidebar.context"]
 ```
 
-The `~/...:main` on the left is rendered by the prompt itself and has no setting.
-If the directive does not take effect on your version, use the documented form:
+- `-opencode.prompt.footer` removes the prompt footer (`98.8K (10%) · ctrl+p commands`).
+  The `~/...:main` on the left is rendered by the prompt itself and has no setting.
+- `-opencode.sidebar.context` removes the built-in `Context / tokens / % used` block,
+  leaving the sidebar free for TUI plugins.
 
-```json
-"plugins": ["*", "-opencode.prompt.footer"]
-```
+The sidebar stays visible. Its session title is part of the sidebar frame, not a
+plugin, so it has no setting; the only way to remove it is to hide the whole sidebar
+with `session.sidebar: "hide"`, which also removes the space for plugins.
+
+If a plugin directive does not take effect on your version, use the documented form:
+`"plugins": ["*", "-opencode.prompt.footer", "-opencode.sidebar.context"]`.
 
 ## Plugins
 
@@ -71,18 +75,6 @@ fails to load. Once they are published, add this:
   "@raulmoracode/opencode-git"
 ]
 ```
-
-Published sidebar plugins that are ready to use:
-
-```json
-"plugins": [
-  "@streetturtle/opencode-context-progress",
-  "@streetturtle/opencode-session-tokens"
-]
-```
-
-`@streetturtle/opencode-open-in` will be replaced by the `opencode-vscode` plugin
-from `raulmoracode-plugins` once it is finished.
 
 ## Secrets
 

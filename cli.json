@@ -3,5 +3,5 @@
   "theme": {
     "name": "gruvbox"
   },
-  "plugins": ["-opencode.prompt.footer"]
+  "plugins": ["-opencode.prompt.footer", "-opencode.sidebar.context"]
 }
