@@ -40,20 +40,20 @@ When you work inside this repo, OpenCode loads both.
 
 ## Terminal
 
-`cli.json` sets the `gruvbox` theme, hides the right sidebar, and disables two
-built-in pieces:
+`cli.json` sets the `gruvbox` theme and disables two built-in blocks:
 
 ```json
-"session": { "sidebar": "hide" },
 "plugins": ["-opencode.prompt.footer", "-opencode.sidebar.context"]
 ```
 
 - `-opencode.prompt.footer` removes the prompt footer (`98.8K (10%) · ctrl+p commands`).
   The `~/...:main` on the left is rendered by the prompt itself and has no setting.
-- `session.sidebar: "hide"` hides the right pane, which is the only way to remove the
-  session title at its top; the sidebar keybind still toggles it back.
-- `-opencode.sidebar.context` keeps the built-in Context block hidden if the sidebar is
-  opened.
+- `-opencode.sidebar.context` removes the built-in `Context / tokens / % used` block,
+  leaving the sidebar free for TUI plugins.
+
+The sidebar stays visible. Its session title is part of the sidebar frame, not a
+plugin, so it has no setting; the only way to remove it is to hide the whole sidebar
+with `session.sidebar: "hide"`, which also removes the space for plugins.
 
 If a plugin directive does not take effect on your version, use the documented form:
 `"plugins": ["*", "-opencode.prompt.footer", "-opencode.sidebar.context"]`.
