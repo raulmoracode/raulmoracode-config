@@ -1,55 +1,54 @@
 # raulmoracode-config
 
-Configuración personal de [OpenCode](https://opencode.ai), versionada para poder
-restaurarla en cualquier máquina.
+Personal [OpenCode](https://opencode.ai) configuration, versioned so it can be
+restored on any machine.
 
-## Mapa de archivos
+## File map
 
-| Archivo | Dónde va | Qué configura |
+| File | Destination | What it configures |
 | --- | --- | --- |
-| `opencode.json` | `~/.config/opencode/opencode.json` | Global: catálogo de skills |
-| `cli.json` | `~/.config/opencode/cli.json` | Cliente terminal: tema y footer |
-| `.opencode/opencode.json` | `<proyecto>/.opencode/opencode.json` | Proyecto: mismo catálogo |
+| `opencode.json` | `~/.config/opencode/opencode.json` | Global: skills catalog |
+| `cli.json` | `~/.config/opencode/cli.json` | Terminal client: theme and footer |
+| `.opencode/opencode.json` | `<project>/.opencode/opencode.json` | Project: same catalog |
 
-`opencode.json` configura el servidor y el proyecto. `cli.json` configura solo el
-terminal y **no** se puede poner dentro de `opencode.json`: OpenCode ignora esas
-claves ahí.
+`opencode.json` configures the server and the project. `cli.json` configures the
+terminal only and **cannot** be placed inside `opencode.json`: OpenCode ignores
+those keys there.
 
-## Instalación global
+## Global install
 
 ```sh
 mv ~/.config/opencode ~/.config/opencode.bak 2>/dev/null
 git clone https://github.com/raulmoracode/raulmoracode-config.git ~/.config/opencode
 ```
 
-Si prefieres no clonar dentro del directorio de configuración, copia solo los dos
-archivos:
+If you would rather not clone into the config directory, copy just the two files:
 
 ```sh
 cp opencode.json cli.json ~/.config/opencode/
 ```
 
-## Instalación por proyecto
+## Per-project install
 
 ```sh
 mkdir -p .opencode
 cp ~/.config/opencode/.opencode/opencode.json .opencode/opencode.json
 ```
 
-El archivo de `.opencode/` tiene prioridad sobre el `opencode.json` del proyecto.
-Cuando trabajas dentro de este repo, OpenCode carga ambos.
+The file under `.opencode/` takes precedence over the project's `opencode.json`.
+When you work inside this repo, OpenCode loads both.
 
 ## Terminal
 
-`cli.json` fija el tema `gruvbox` y desactiva el footer del prompt, el que muestra
+`cli.json` sets the `gruvbox` theme and disables the prompt footer that shows
 `98.8K (10%) · ctrl+p commands`:
 
 ```json
 "plugins": ["-opencode.prompt.footer"]
 ```
 
-El `~/...:main` que queda a la izquierda lo pinta el propio prompt y no tiene ajuste.
-Si la directiva no surte efecto en tu versión, usa la forma documentada:
+The `~/...:main` on the left is rendered by the prompt itself and has no setting.
+If the directive does not take effect on your version, use the documented form:
 
 ```json
 "plugins": ["*", "-opencode.prompt.footer"]
@@ -57,10 +56,10 @@ Si la directiva no surte efecto en tu versión, usa la forma documentada:
 
 ## Plugins
 
-Los seis plugins de [`raulmoracode-plugins`](https://github.com/raulmoracode/raulmoracode-plugins)
-todavía **no están publicados en npm** (el registro devuelve 404 para los seis), así
-que no van en el `opencode.json` vivo: una config pública con referencias rotas falla
-al cargar. Cuando se publiquen, añade esto:
+The six plugins from [`raulmoracode-plugins`](https://github.com/raulmoracode/raulmoracode-plugins)
+are **not published to npm yet** (the registry returns 404 for all six), so they
+are not part of the live `opencode.json`: a public config with broken references
+fails to load. Once they are published, add this:
 
 ```json
 "plugins": [
@@ -73,7 +72,7 @@ al cargar. Cuando se publiquen, añade esto:
 ]
 ```
 
-Plugins de sidebar publicados y ya usables:
+Published sidebar plugins that are ready to use:
 
 ```json
 "plugins": [
@@ -82,10 +81,11 @@ Plugins de sidebar publicados y ya usables:
 ]
 ```
 
-`@streetturtle/opencode-open-in` se sustituirá por el plugin `opencode-vscode` de
-`raulmoracode-plugins` cuando esté terminado.
+`@streetturtle/opencode-open-in` will be replaced by the `opencode-vscode` plugin
+from `raulmoracode-plugins` once it is finished.
 
-## Secretos
+## Secrets
 
-No versionar `service.json`, credenciales ni `node_modules`: están en `.gitignore`.
-Para claves usa `{env:VARIABLE}` dentro de `opencode.json`, nunca el valor inline.
+Do not version `service.json`, credentials, or `node_modules`: they are listed in
+`.gitignore`. For keys, use `{env:VARIABLE}` inside `opencode.json`, never the
+inline value.
