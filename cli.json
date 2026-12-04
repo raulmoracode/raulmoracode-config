@@ -3,5 +3,8 @@
   "theme": {
     "name": "gruvbox"
   },
-  "plugins": ["-opencode.prompt.footer"]
+  "session": {
+    "sidebar": "hide"
+  },
+  "plugins": ["-opencode.prompt.footer", "-opencode.sidebar.context"]
 }
